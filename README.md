@@ -28,8 +28,8 @@ Storm events are separated from the 15-minute discharge record. For each event, 
 computed: the hysteresis index (HI; positive when concentration peaks before discharge) and the
 flushing index (FI; positive when the storm raises concentration). Thirteen sites are left out of the
 event analysis. Nine have flow driven by tides, pumps, gates or locks. Four have too few events:
-three spring-fed sites with steady flow, and the Mississippi at Baton Rouge, where too few events
-have enough data.
+three spring-fed sites with steady flow, and the Mississippi at Baton Rouge, where discharge never
+rises fast enough to count as an event (1.5 times the pre-event flow within five days).
 
 ![Hysteresis and flushing indices](results/figures/cq_hysteresis_flushing.png)
 
@@ -145,6 +145,14 @@ All scripts are in `scripts/` and read `configs/data.yaml` and `configs/models.y
 the 15-minute download needs a free USGS API key (environment variable `API_USGS_PAT`). Without one,
 the API limits requests and the step takes several hours. The LSTM step takes about 40 minutes on a
 laptop GPU (RTX 4070).
+
+The maps in `cq_controls.py` need the US state outlines from the Census Bureau (190 KB). No script
+downloads this file, so fetch it once before that step (in PowerShell, use `curl.exe`):
+
+```
+mkdir data/raw/boundaries
+curl -o data/raw/boundaries/cb_2023_us_state_20m.zip https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_20m.zip
+```
 
 ## Repository layout
 
