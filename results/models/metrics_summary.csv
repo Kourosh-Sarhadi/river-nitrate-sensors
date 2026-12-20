@@ -1,0 +1,9 @@
+test,model,NSE,KGE,PBIAS,monthly_error_pct,KGE_high_flow,sites
+gap filling,LSTM,0.783,0.83,-0.276,9.977,0.556,30
+gap filling,WRTDS,0.59,0.681,0.948,14.459,0.227,30
+gap filling,XGBoost,0.737,0.796,-0.02,12.297,0.537,30
+sites without sensors,LSTM,0.244,0.483,1.524,31.276,0.374,31
+sites without sensors,XGBoost,-0.107,0.41,12.517,49.91,0.396,31
+temporal,LSTM,0.639,0.733,-9.302,18.072,0.528,30
+temporal,WRTDS,0.111,0.479,-14.278,27.117,0.06,30
+temporal,XGBoost,0.595,0.675,-8.979,24.198,0.49,30

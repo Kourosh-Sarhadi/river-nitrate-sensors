@@ -1,0 +1,19 @@
+design,seed,best_epoch
+temporal,1,13
+temporal,2,18
+temporal,3,12
+spatial fold 0,1,12
+spatial fold 0,2,13
+spatial fold 0,3,28
+spatial fold 1,1,14
+spatial fold 1,2,15
+spatial fold 1,3,16
+spatial fold 2,1,11
+spatial fold 2,2,30
+spatial fold 2,3,22
+spatial fold 3,1,17
+spatial fold 3,2,23
+spatial fold 3,3,19
+spatial fold 4,1,23
+spatial fold 4,2,18
+spatial fold 4,3,21

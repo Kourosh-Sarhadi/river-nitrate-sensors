@@ -1,0 +1,5 @@
+# Minimal dependencies to run only the dashboard (e.g. on Streamlit Community Cloud)
+streamlit>=1.40
+altair>=5.0
+pandas>=2.2
+pyarrow>=16.0

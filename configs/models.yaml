@@ -1,0 +1,45 @@
+# Question 2: predicting daily nitrate at the sites of the modelling group.
+
+dataset:
+  max_q_fill_days: 14        # discharge gaps up to this length are filled by linear interpolation
+  test_years: 3              # temporal test: the last years of each record
+  validation_years: 1        # last year before the test period, for early stopping (XGBoost, LSTM)
+  gap_share: 0.15            # gap-filling test: share of training days hidden in blocks
+  gap_block_days: [14, 56]   # block length range (2-8 weeks)
+  spatial_folds: 5           # site-held-out cross-validation
+  seed: 42
+
+wrtds:
+  half_window_years: 7       # time
+  half_window_logq: 2        # natural log of discharge
+  half_window_season: 0.5    # fraction of a year
+  min_obs: 100               # windows are widened by 10% until this many samples carry weight
+
+xgboost:
+  n_estimators: 5000
+  learning_rate: 0.03
+  max_depth: 6
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 5
+  early_stopping_rounds: 100
+
+lstm:
+  seq_length: 365
+  hidden_size: 128
+  dropout: 0.4
+  initial_forget_bias: 3.0
+  batch_size: 256
+  epochs: 30
+  learning_rate: {0: 1.0e-3, 10: 5.0e-4, 20: 1.0e-4}
+  clip_grad_norm: 1.0
+  seeds: [1, 2, 3]
+  device: cuda
+
+# Question 3: annual loads from monthly samples
+loads:
+  min_days_per_year: 330     # sensor days needed for a reference year
+  replicates: 100            # random monthly sampling designs per site
+  regional_models: [lstm_spatial, xgboost_spatial]   # first one that has a prediction for the day
+  correction_half_window_days: 30   # smoothing of the sample / regional-model ratio
+  seed: 7
