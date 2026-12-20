@@ -9,34 +9,14 @@ Usage:
     python scripts/plot_cq.py
 """
 
-import matplotlib
+import numpy as np
+import pandas as pd
+from scipy.stats import spearmanr
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-from scipy.stats import spearmanr  # noqa: E402
-
-from river_nitrate.cleaning import hourly  # noqa: E402
-from river_nitrate.config import PROJECT_ROOT, resolve  # noqa: E402
-
-TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
-COLORS = {"Midwest (IA, IL, IN)": "#257de0", "Other rivers (MD, PA, KY, FL)": "#f47230",
-          "Large rivers": "#00b894"}
-MIDWEST = {"Iowa", "Illinois", "Indiana"}
-
-plt.rcParams.update({
-    "font.size": 10, "axes.edgecolor": TEXT2, "axes.labelcolor": TEXT, "xtick.color": TEXT2,
-    "ytick.color": TEXT2, "axes.spines.top": False, "axes.spines.right": False,
-    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8, "axes.axisbelow": True,
-    "savefig.dpi": 200, "savefig.bbox": "tight",
-})
-
-
-def region(row) -> str:
-    if row.group == "large":
-        return "Large rivers"
-    return "Midwest (IA, IL, IN)" if row.state_name in MIDWEST else "Other rivers (MD, PA, KY, FL)"
+from river_nitrate.cleaning import hourly
+from river_nitrate.config import PROJECT_ROOT, resolve
+from river_nitrate.plotting import REGION_COLORS as COLORS
+from river_nitrate.plotting import TEXT, TEXT2, region, top_legend, plt
 
 
 def scatter(ax, df, x, y):
@@ -64,8 +44,7 @@ def fig_hysteresis_flushing(sites, out):
         if site in df.index:
             ax.annotate(text, (df.loc[site, "hi_median"], df.loc[site, "fi_median"]), xytext=(7, -3),
                         textcoords="offset points", fontsize=8, color=TEXT)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=8.5,
-              handletextpad=0.2, columnspacing=1.0)
+    top_legend(ax)
     ax.set_title(f"Storm-event nitrate behaviour at {len(df)} rivers "
                  f"({int(df.events_usable.sum())} events)", color=TEXT, pad=28, fontsize=11)
     fig.savefig(out / "cq_hysteresis_flushing.png")
@@ -84,8 +63,7 @@ def fig_slope_drainage(sites, attrs, out):
     ax.set_title(f"Spearman ρ = {rho:.2f} ({p_text}, n = {len(df)} rivers)", color=TEXT, fontsize=10, pad=26)
     ax.text(0.98, 0.03, "b > 0: nitrate rises with flow\nb < 0: nitrate is diluted",
             transform=ax.transAxes, ha="right", va="bottom", color=TEXT2, fontsize=8.5)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, frameon=False, fontsize=8.5,
-              handletextpad=0.2, columnspacing=1.0)
+    top_legend(ax)
     fig.savefig(out / "cq_slope_drainage.png")
     plt.close(fig)
 
