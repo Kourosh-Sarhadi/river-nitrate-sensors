@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/Kourosh-Sarhadi/river-nitrate-sensors/actions/workflows/tests.yml/badge.svg)](https://github.com/Kourosh-Sarhadi/river-nitrate-sensors/actions/workflows/tests.yml)
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://river-nitrate-sensors.streamlit.app/)
-[![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Python 3.12 | 3.13](https://img.shields.io/badge/python-3.12%20%7C%203.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-LSTM-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-regional%20model-189FDD)](https://xgboost.readthedocs.io/)
 [![Data: USGS](https://img.shields.io/badge/data-USGS%20Water%20Data%20API-2E7D32)](https://api.waterdata.usgs.gov/)
