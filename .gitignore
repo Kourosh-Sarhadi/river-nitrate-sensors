@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environment
+.venv/
+
+# Data (large, downloaded by scripts; never committed)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/*/.gitkeep
+
+# Model checkpoints and run outputs
+runs/
+*.pt
+*.ckpt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local tool settings
+.claude/

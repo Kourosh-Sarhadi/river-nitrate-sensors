@@ -1,0 +1,35 @@
+# Data acquisition and site selection (Step 1).
+
+paths:
+  raw: data/raw
+  processed: data/processed
+
+period: ["2000-01-01", "2026-12-31"]
+
+selection:
+  # Candidate series must span at least this many years before daily values are downloaded
+  min_span_years: 5
+  # About 3.5 years of daily nitrate values in total (winter gaps are common)
+  min_no3_days: 1277
+  # Discharge needed on at least this fraction of the nitrate days
+  min_q_coverage: 0.90
+  # Rivers up to this size get basin-averaged weather and enter the prediction models
+  max_model_area_km2: 25000
+
+gridmet:
+  # Weather starts this many days before the first nitrate value of each site (LSTM input history)
+  spinup_days: 365
+  variables:
+    pr:   prcp_mm   # precipitation, mm/day
+    tmmx: tmax_c    # daily maximum temperature, degC
+    tmmn: tmin_c    # daily minimum temperature, degC
+
+basins:
+  # A basin from NLDI is flagged when its area differs from the USGS drainage area by more than this
+  max_area_discrepancy: 0.10
+  # EPA StreamCat metrics for the upstream watershed (Hill et al., 2016). Land cover is NLCD 2019.
+  # 'nani' is left out: its values do not match its documented unit (kg/ha/yr).
+  streamcat_metrics: [pctcrop2019, pcturbhi2019, pcturbmd2019, pcturblo2019, pcturbop2019,
+                      pctwdwet2019, pcthbwet2019, pctagdrainage, fert, manure, cbnf, npdesdens,
+                      bfi, clay, sand, wtdep, pctglactilclay, elev, precip9120, tmean9120, runoff,
+                      precip_minus_evt]
