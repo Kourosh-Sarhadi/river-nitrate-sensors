@@ -14,6 +14,7 @@ DATA = Path(__file__).parent / "data"
 FIGURES = Path(__file__).parent.parent / "results" / "figures"
 COLORS = {"Sensor": "#191919", "WRTDS": "#257de0", "XGBoost": "#f47230", "LSTM": "#00b894",
           "XGBoost (site held out)": "#f6a36f", "LSTM (site held out)": "#6fd4bd"}
+US_STATES = "https://cdn.jsdelivr.net/npm/vega-datasets@v1.29.0/data/us-10m.json"
 FLAGS = {"ok": "storm events analysed", "regulated_or_tidal": "flow driven by tides, pumps, gates or locks",
          "too_few_events": "too few storm events"}
 
@@ -108,7 +109,9 @@ with overview:
         tooltip=["monitoring_location_name", "state_name", alt.Tooltip("b:Q", format=".2f"),
                  alt.Tooltip("hi_median:Q", format=".2f"), alt.Tooltip("fi_median:Q", format=".2f"), "event_flag"]
     ).project("albersUsa").properties(height=420)
-    st.altair_chart(pts, use_container_width=True)
+    states = alt.Chart(alt.topo_feature(US_STATES, "states")).mark_geoshape(
+        fill="#e9e9e9", stroke="#ffffff", strokeWidth=0.6).project("albersUsa")
+    st.altair_chart(states + pts, use_container_width=True)
     summary = metrics.groupby(["test", "model"])[["KGE", "NSE", "PBIAS"]].median().round(2)
     st.markdown("**Median skill over sites**")
     st.dataframe(summary, use_container_width=False)

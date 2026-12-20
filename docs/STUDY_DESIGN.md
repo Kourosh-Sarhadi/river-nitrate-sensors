@@ -1,6 +1,6 @@
 # Study design: river nitrate from high-frequency sensors
 
-Status: design of 2026-12-19, with the choices made during implementation in the last section.
+Status: design of 2026-12-19, completed 2026-12-20; the choices made during implementation are listed near the end.
 
 ## Motivation
 

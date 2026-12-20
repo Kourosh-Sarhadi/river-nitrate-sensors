@@ -21,6 +21,6 @@ jobs:
           pip install -r requirements.txt pyflakes
           pip install -e .
       - name: Lint
-        run: pyflakes src scripts tests
+        run: pyflakes src scripts tests dashboard
       - name: Unit tests
         run: pytest -q
