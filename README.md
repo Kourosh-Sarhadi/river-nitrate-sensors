@@ -1,5 +1,14 @@
 # River nitrate from high-frequency sensors
 
+[![tests](https://github.com/Kourosh-Sarhadi/river-nitrate-sensors/actions/workflows/tests.yml/badge.svg)](https://github.com/Kourosh-Sarhadi/river-nitrate-sensors/actions/workflows/tests.yml)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://river-nitrate-sensors.streamlit.app/)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-LSTM-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-regional%20model-189FDD)](https://xgboost.readthedocs.io/)
+[![Data: USGS](https://img.shields.io/badge/data-USGS%20Water%20Data%20API-2E7D32)](https://api.waterdata.usgs.gov/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/Kourosh-Sarhadi/river-nitrate-sensors)](https://github.com/Kourosh-Sarhadi/river-nitrate-sensors/commits/main)
+
 How does river nitrate respond to storms, how well can it be predicted day by day, and how wrong are
 annual loads computed from monthly samples? This project answers these questions with daily and
 15-minute nitrate records from 52 USGS optical sensor sites, mostly in the US Midwest and Florida.
@@ -97,6 +106,8 @@ The sensor records are the reference. From each one, monthly "grab samples" were
 - The most recent data are provisional and may still change.
 
 ## Interactive dashboard
+
+Live at **https://river-nitrate-sensors.streamlit.app/**, or locally with:
 
 ```
 streamlit run dashboard/app.py
