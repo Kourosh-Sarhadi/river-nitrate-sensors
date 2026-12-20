@@ -12,7 +12,8 @@ import streamlit as st
 
 DATA = Path(__file__).parent / "data"
 FIGURES = Path(__file__).parent.parent / "results" / "figures"
-COLORS = {"Sensor": "#191919", "WRTDS": "#257de0", "XGBoost": "#f47230", "LSTM": "#00b894",
+# the sensor line is mid-grey so that it shows on both the light and the dark theme
+COLORS = {"Sensor": "#8a8a8a", "WRTDS": "#257de0", "XGBoost": "#f47230", "LSTM": "#00b894",
           "XGBoost (site held out)": "#f6a36f", "LSTM (site held out)": "#6fd4bd"}
 US_STATES = "https://cdn.jsdelivr.net/npm/vega-datasets@v1.29.0/data/us-10m.json"
 FLAGS = {"ok": "storm events analysed", "regulated_or_tidal": "flow driven by tides, pumps, gates or locks",
@@ -40,7 +41,8 @@ group = st.sidebar.radio("Group", list(groups), format_func=groups.get)
 choices = sites.index[sites.group == group]
 site = st.sidebar.selectbox("River", choices, format_func=lambda s: f"{names[s]} ({sites.state_name[s]})")
 s = sites.loc[site]
-st.sidebar.markdown(f"**{site}**  \nArea: {s.area_km2:,.0f} km²  \nMean nitrate: {s.mean_no3:.2f} mg/L  \n"
+area = "no defined basin" if pd.isna(s.area_km2) else f"{s.area_km2:,.0f} km²"
+st.sidebar.markdown(f"**{site}**  \nArea: {area}  \nMean nitrate: {s.mean_no3:.2f} mg/L  \n"
                     f"Events: {FLAGS.get(s.event_flag, s.event_flag)}")
 
 st.title("River nitrate from high-frequency sensors")
@@ -54,14 +56,23 @@ with record:
     span = st.select_slider("Years", options=years, value=(years[-3] if len(years) > 2 else years[0], years[-1]))
     d = d[(d.index.year >= span[0]) & (d.index.year <= span[1])]
     available = [m for m in COLORS if m != "Sensor" and m in d and d[m].notna().any()]
-    shown = st.multiselect("Models", available, default=[m for m in available if "held out" not in m])
+    if available:
+        shown = st.multiselect("Models", available, default=[m for m in available if "held out" not in m])
+    else:
+        shown = []
+        st.caption("Model predictions exist only for the 31 rivers of the modelling set, which have basin "
+                   "weather and attributes. This chart shows the sensor record.")
     long = d[["no3_mgl", *shown]].rename(columns={"no3_mgl": "Sensor"}).reset_index() \
         .melt("date", var_name="series", value_name="nitrate")
-    scale = alt.Scale(domain=list(COLORS), range=list(COLORS.values()))
-    chart = alt.Chart(long).mark_line(strokeWidth=1.3).encode(
+    series = ["Sensor", *shown]
+    scale = alt.Scale(domain=series, range=[COLORS[k] for k in series])
+    base = alt.Chart(long).encode(
         x=alt.X("date:T", title=None), y=alt.Y("nitrate:Q", title="Nitrate (mg/L as N)"),
         color=alt.Color("series:N", scale=scale, legend=alt.Legend(orient="top", title=None)),
-        tooltip=["date:T", "series:N", alt.Tooltip("nitrate:Q", format=".2f")]).properties(height=320)
+        tooltip=["date:T", "series:N", alt.Tooltip("nitrate:Q", format=".2f")])
+    # models first, the sensor record drawn on top of them
+    chart = (base.transform_filter(alt.datum.series != "Sensor").mark_line(strokeWidth=1.2)
+             + base.transform_filter(alt.datum.series == "Sensor").mark_line(strokeWidth=1.6)).properties(height=320)
     q = alt.Chart(d.reset_index()).mark_area(color="#9dc8f7").encode(
         x=alt.X("date:T", title=None), y=alt.Y("q_m3s:Q", title="Discharge (m³/s)"),
         tooltip=["date:T", alt.Tooltip("q_m3s:Q", format=".1f")]).properties(height=120)
